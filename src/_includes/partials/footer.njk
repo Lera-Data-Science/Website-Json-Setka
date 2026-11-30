@@ -1,0 +1,38 @@
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="mark">{% set size = 24 %}{% include "partials/logo.njk" %}</span>
+          json.setka
+        </div>
+        <p class="foot-brand-desc">Analityka cyfrowa, ecommerce, UX/UI i szkolenia. Kraków, Polska.</p>
+      </div>
+
+      <div class="foot-col">
+        <h2 class="foot-h">Oferta</h2>
+        <a href="/#uslugi">Usługi</a>
+        <a href="/#szkolenia">Szkolenia</a>
+        <a href="/#konsultacje">Konsultacje</a>
+      </div>
+
+      <div class="foot-col">
+        <h2 class="foot-h">Marka</h2>
+        <a href="/blog/">Blog</a>
+        <a href="/#o-mnie">O mnie</a>
+        <a href="/blog/feed.xml">RSS</a>
+      </div>
+
+      <div class="foot-col">
+        <h2 class="foot-h">Kontakt</h2>
+        <a href="{{ site.author.linkedin }}" rel="noopener me" target="_blank">LinkedIn</a>
+        <a href="mailto:kontakt@jsonsetka.pl">kontakt@jsonsetka.pl</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© {{ build.year }} json.setka. Wszystkie prawa zastrzeżone.</span>
+      <span>Kraków, Polska</span>
+    </div>
+  </div>
+</footer>

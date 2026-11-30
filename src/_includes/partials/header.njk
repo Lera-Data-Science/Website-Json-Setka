@@ -1,0 +1,33 @@
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="wrap navrow">
+    <a href="/" class="brand">
+      <span class="mark">{% set size = 26 %}{% include "partials/logo.njk" %}</span>
+      json.setka
+    </a>
+
+    <nav class="navlinks" aria-label="Menu">
+      <a href="/#uslugi">Usługi</a>
+      <a href="/#szkolenia">Szkolenia</a>
+      <a href="/blog/"{% if page.url.startsWith("/blog/") %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/#o-mnie">O mnie</a>
+      <a href="/#kontakt">Kontakt</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="/#kontakt" class="btn btn-solid nav-cta" data-cta="blog_nav_konsultacja">Umów konsultację</a>
+      <button class="burger" id="burgerBtn" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/#uslugi">Usługi</a>
+    <a href="/#szkolenia">Szkolenia</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#o-mnie">O mnie</a>
+    <a href="/#kontakt">Kontakt</a>
+    <a href="/#kontakt" class="btn btn-solid" data-cta="blog_nav_konsultacja">Umów konsultację</a>
+  </div>
+</header>

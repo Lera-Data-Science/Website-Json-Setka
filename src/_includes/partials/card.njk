@@ -1,0 +1,9 @@
+{%- set h = cardH or "h2" -%}
+<article class="card">
+  {%- if p.data.tags and p.data.tags.length %}
+  <p class="card-tag">{{ p.data.tags[0] }}</p>
+  {%- endif %}
+  <{{ h }} class="card-title"><a href="{{ p.url }}">{{ p.data.title }}</a></{{ h }}>
+  <p class="card-desc">{{ p.data.description }}</p>
+  <p class="card-meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | plDate }}</time> · {{ p.rawInput | readingTime }} min</p>
+</article>

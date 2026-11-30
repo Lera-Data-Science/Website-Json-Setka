@@ -1,0 +1,50 @@
+---
+layout: layouts/base.njk
+pageType: blog_list
+pagination:
+  data: collections.posts
+  size: 12
+  alias: posts
+  reverse: true
+  generatePageOnEmptyData: true
+permalink: "/blog/{% if pagination.pageNumber > 0 %}strona/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="crumbs crumbs-light" aria-label="Okruszki">
+      <ol>
+        <li><a href="/">json.setka</a></li>
+        <li aria-current="page">Blog</li>
+      </ol>
+    </nav>
+    <p class="eyebrow"><span class="dot"></span>Blog</p>
+    <h1>{{ site.blog.title }}{% if pagination.pageNumber > 0 %}<span class="h1-page"> — strona {{ pagination.pageNumber + 1 }}</span>{% endif %}</h1>
+    <p class="blog-lead">{{ site.blog.description }}</p>
+  </div>
+</section>
+
+<section class="blog-list">
+  <div class="wrap">
+    {%- if posts.length %}
+    <div class="post-grid">
+      {%- for p in posts %}
+      {% include "partials/card.njk" %}
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <p class="empty">Pierwsze artykuły pojawią się wkrótce.</p>
+    {%- endif %}
+
+    {%- if pagination.pages.length > 1 %}
+    <nav class="pager" aria-label="Strony bloga">
+      {%- if pagination.href.previous %}<a href="{{ pagination.href.previous }}" rel="prev">← Nowsze</a>{% endif %}
+      <ol>
+        {%- for href in pagination.hrefs %}
+        <li><a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ loop.index }}</a></li>
+        {%- endfor %}
+      </ol>
+      {%- if pagination.href.next %}<a href="{{ pagination.href.next }}" rel="next">Starsze →</a>{% endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</section>

@@ -1,0 +1,108 @@
+{%- set baseTitle = seoTitle or title -%}
+{%- set pageTitle = baseTitle + (" — " + site.name if (not titleNoSuffix and (baseTitle | length) <= 47) else "") -%}
+{%- set pageDesc = description or site.description -%}
+{%- set canonical = (canonicalUrl or page.url) | toAbsUrl -%}
+{%- set ogImg = (ogImage or image or site.ogImage) | toAbsUrl -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({{ {
+  page_type: pageType or "blog",
+  content_group: "blog",
+  article_title: title if pageType == "blog_post" else undefined,
+  article_tags: (tags | join(",")) if (pageType == "blog_post" and tags) else undefined,
+  article_published: (page.date | isoDate) if pageType == "blog_post" else undefined
+} | json | safe }});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','{{ site.gtmId }}');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#242424">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<meta name="author" content="{{ site.author.name }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if noindex %}
+<meta name="robots" content="noindex, follow">
+{%- else %}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+{%- endif %}
+{%- if prevUrl %}
+<link rel="prev" href="{{ prevUrl | toAbsUrl }}">
+{%- endif %}
+{%- if nextUrl %}
+<link rel="next" href="{{ nextUrl | toAbsUrl }}">
+{%- endif %}
+<link rel="alternate" type="application/atom+xml" title="Blog {{ site.name }}" href="/blog/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ 'article' if pageType == 'blog_post' else 'website' }}">
+<meta property="og:title" content="{{ seoTitle or title }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ ogImg }}">
+{%- if not image or ogImage %}
+<meta property="og:image:width" content="{{ site.ogImageWidth }}">
+<meta property="og:image:height" content="{{ site.ogImageHeight }}">
+{%- endif %}
+<meta property="og:image:alt" content="{{ ogImageAlt or imageAlt or (seoTitle or title) }}">
+{%- if pageType == "blog_post" %}
+<meta property="article:published_time" content="{{ page.date | isoDateTime }}">
+<meta property="article:modified_time" content="{{ (updated or page.date) | isoDateTime }}">
+<meta property="article:author" content="{{ site.author.linkedin or site.author.url }}">
+{%- for t in tags %}
+<meta property="article:tag" content="{{ t }}">
+{%- endfor %}
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seoTitle or title }}">
+<meta name="twitter:description" content="{{ pageDesc }}">
+<meta name="twitter:image" content="{{ ogImg }}">
+<meta name="twitter:image:alt" content="{{ ogImageAlt or imageAlt or (seoTitle or title) }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blog.css">
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld | json | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtmId }}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+{% include "partials/header.njk" %}
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+{% include "partials/footer.njk" %}
+
+<script>
+(function(){
+  var b = document.getElementById('burgerBtn'), m = document.getElementById('mobileMenu');
+  if(!b || !m) return;
+  b.addEventListener('click', function(){
+    var open = m.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+  });
+})();
+</script>
+</body>
+</html>

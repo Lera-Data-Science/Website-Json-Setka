@@ -1,0 +1,77 @@
+---
+layout: layouts/base.njk
+---
+{%- set minutes = page.rawInput | readingTime -%}
+<article class="post">
+  <header class="post-head">
+    <div class="wrap wrap-narrow">
+      <nav class="crumbs" aria-label="Okruszki">
+        <ol>
+          <li><a href="/">json.setka</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li aria-current="page">{{ title }}</li>
+        </ol>
+      </nav>
+      {%- if tags and tags.length %}
+      <ul class="post-tags" aria-label="Tematy">
+        {%- for t in tags %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      <h1>{{ title }}</h1>
+      {%- if lead %}<p class="post-lead">{{ lead }}</p>{% endif %}
+      <p class="post-meta">
+        <a href="/#o-mnie" rel="author">{{ site.author.name }}</a>
+        <span aria-hidden="true">/</span>
+        <time datetime="{{ page.date | isoDate }}">{{ page.date | plDate }}</time>
+        {%- if updated %}
+        <span aria-hidden="true">/</span>
+        <span>aktualizacja: <time datetime="{{ updated | isoDate }}">{{ updated | plDate }}</time></span>
+        {%- endif %}
+        <span aria-hidden="true">/</span>
+        <span>{{ minutes }} min czytania</span>
+      </p>
+    </div>
+  </header>
+
+  {%- if image %}
+  <figure class="post-cover wrap wrap-narrow">
+    <img src="{{ image }}" alt="{{ imageAlt or '' }}" width="{{ imageWidth or 1200 }}" height="{{ imageHeight or 630 }}" fetchpriority="high" decoding="async">
+  </figure>
+  {%- endif %}
+
+  <div class="wrap wrap-narrow">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    <aside class="post-cta" aria-label="Konsultacja">
+      <p class="post-cta-kicker"><span class="dot"></span>Potrzebujesz pomocy przy wdrożeniu?</p>
+      <p class="post-cta-text">{{ ctaText or "Sprawdzę Twoją konfigurację GA4, GTM i Consent Mode i pokażę, co poprawić, żeby dane były wiarygodne." }}</p>
+      <a href="/#kontakt" class="btn btn-solid" data-cta="blog_post_konsultacja">Umów konsultację</a>
+    </aside>
+
+    <section class="author" aria-label="Autorka">
+      <img class="author-photo" src="{{ site.author.image }}" alt="{{ site.author.name }}" width="88" height="110" loading="lazy" decoding="async">
+      <div>
+        <p class="author-name">{{ site.author.name }}</p>
+        <p class="author-role">{{ site.author.jobTitle }} w json.setka. GA4, GTM, BigQuery, analityka ecommerce i UX/UI.</p>
+        <p class="author-links"><a href="/#o-mnie">O mnie</a>{% if site.author.linkedin %} · <a href="{{ site.author.linkedin }}" rel="noopener author" target="_blank">LinkedIn</a>{% endif %}</p>
+      </div>
+    </section>
+  </div>
+</article>
+
+{%- set rel = collections.posts | related(page, tags, 3) %}
+{%- set cardH = "h3" %}
+{%- if rel.length %}
+<section class="related" aria-labelledby="related-h">
+  <div class="wrap">
+    <h2 id="related-h">Czytaj dalej</h2>
+    <div class="post-grid">
+      {%- for p in rel %}
+      {% include "partials/card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
